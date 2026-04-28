@@ -1,0 +1,84 @@
+models:
+  - name: stg_postgre_db__orders
+    config:
+      contract:
+        enforced: true
+    description: >
+      Data about all orders in demo.
+    columns:
+      - name: order_id
+        data_type: text
+        constraints:
+          - type: not_null
+        description: >
+          UUID for each unique order.
+
+      - name: shipping_service
+        data_type: text
+        description: >
+          Shipping service used for the order.
+
+      - name: shipping_cost
+        data_type: number
+        description: >
+          Cost of shipping for the order.
+
+      - name: address_id
+        data_type: text
+        description: >
+          Reference to the delivery address.
+
+      - name: created_at
+        data_type: timestamp_ntz
+        description: >
+          Timestamp when the order was created.
+
+      - name: promo_id
+        data_type: text
+        description: >
+          Reference to the promo applied, if any.
+
+      - name: estimated_delivery_at
+        data_type: timestamp_ntz
+        description: >
+          Estimated delivery timestamp.
+
+      - name: order_cost
+        data_type: number
+        description: >
+          Cost of the items in the order.
+
+      - name: user_id
+        data_type: text
+        description: >
+          Reference to the user who placed the order.
+
+      - name: order_total
+        data_type: number
+        description: >
+          Total cost of the order including shipping.
+
+      - name: delivered_at
+        data_type: timestamp_ntz
+        description: >
+          Timestamp when the order was delivered.
+
+      - name: tracking_id
+        data_type: text
+        description: >
+          Tracking identifier for the shipment.
+
+      - name: status
+        data_type: text
+        description: >
+          Current status of the order.
+
+      - name: _fivetran_deleted
+        data_type: text
+        description: >
+          Fivetran flag indicating if the record was deleted.
+
+      - name: _fivetran_synced
+        data_type: timestamp_ntz
+        description: >
+          Timestamp of the last Fivetran sync.

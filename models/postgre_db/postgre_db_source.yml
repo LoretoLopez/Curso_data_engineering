@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+
+  - name: postgre_db # name of the source 
+    schema: postgre_db # this is the schema our raw data lives in
+    database: DB40_BRONZE_DB # this is the name of our database
+
+    quoting:
+      database: false
+      schema: false
+      identifier: false
+ 
+    config:
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+
+    tables:
+
+      - name: orders
+
+        config:
+          loaded_at_field: _fivetran_synced
+        columns:
+          - name: order_id
+          - name: shipping_service
+          - name: shipping_cost
+          - name: address_id
+          - name: created_at
+          - name: promo_id
+          - name: estimated_delivery_at
+          - name: order_cost
+          - name: user_id
+          - name: order_total
+          - name: delivered_at
+          - name: tracking_id
+          - name: status
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+
