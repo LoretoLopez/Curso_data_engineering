@@ -1,0 +1,40 @@
+models:
+  - name: stg_google_sheet__budget
+    config:
+      contract:
+        enforced: true
+    description: >
+      Data about budget from Google Sheets.
+    columns:
+      - name: _row
+        data_type: number
+        constraints:
+          - type: not_null
+        description: >
+          Row number identifier.
+
+      - name: quantity
+        data_type: number
+        constraints:
+          - type: not_null
+        description: >
+          Quantity of the product.
+
+      - name: month
+        data_type: date
+        constraints:
+          - type: not_null
+        description: >
+          Month of the budget entry.
+
+      - name: product_id
+        data_type: text
+        constraints:
+          - type: not_null
+        description: >
+          Reference to the product.
+
+      - name: _fivetran_synced
+        data_type: timestamp_ntz
+        description: >
+          Timestamp of the last Fivetran sync.
